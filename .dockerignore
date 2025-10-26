@@ -1,0 +1,55 @@
+﻿# ------------------------------
+# Common build exclusions
+# ------------------------------
+.git
+.gitignore
+.dockerignore
+Dockerfile*
+docker-compose.yml
+
+# ------------------------------
+# Python virtual environments
+# ------------------------------
+.venv/
+.venv - Copy/
+.venv_wsl/
+venv/
+env/
+
+# ------------------------------
+# Python cache & bytecode
+# ------------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# ------------------------------
+# Node / React frontend artifacts
+# ------------------------------
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# ------------------------------
+# Logs & data
+# ------------------------------
+*.log
+data/
+tmp/
+*.tmp
+
+# ------------------------------
+# Environment / local configs
+# ------------------------------
+.env
+.env.*
+.vscode/
+.idea/
+
+# ------------------------------
+# System junk
+# ------------------------------
+.DS_Store
+Thumbs.db

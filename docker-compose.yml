@@ -1,0 +1,59 @@
+version: "3.9"
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: local-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: ai-doc-api
+    env_file:
+      - ./.env
+    volumes:
+      - ./:/app:cached
+    ports:
+      - "8601:8000"   # backend accessible via http://localhost:8601
+    depends_on:
+      - redis
+    restart: unless-stopped
+    environment:
+      - APP_ENV=production
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - CORS_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
+      # add your OpenAI API key in .env, not here
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    container_name: ai-doc-worker
+    env_file:
+      - ./.env
+    volumes:
+      - ./:/app:cached
+    depends_on:
+      - redis
+    restart: unless-stopped
+    environment:
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: ai-doc-frontend
+    env_file:
+      - ./.env
+    ports:
+      - "3000:80"         # open http://localhost:3000
+    depends_on:
+      - api
+    restart: unless-stopped

@@ -1,0 +1,5 @@
+﻿# Normalise text files (prevent noisy LF/CRLF warnings)
+* text=auto
+
+# Keep executables as-is
+*.sh text eol=lf
