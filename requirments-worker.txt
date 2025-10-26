@@ -1,0 +1,8 @@
+    # requirements-worker.txt (only install into worker image)
+sentence-transformers==3.0.1
+faiss-cpu==1.8.0.post1
+torch==2.2.0
+safetensors==0.6.2
+numpy>=1.23,<2.0
+pandas>=2.2,<2.3
+# any other heavy libs your worker needs (or remove if you rely on remote services)

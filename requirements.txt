@@ -1,0 +1,41 @@
+# Web / API
+fastapi>=0.95.0
+uvicorn[standard]>=0.22.0
+
+# Frontend
+streamlit>=1.30.0
+
+# Request/HTTP clients
+requests>=2.31.0
+httpx==0.23.3
+
+# OpenAI client (pin to compatible release)
+openai==1.0.0
+
+# Background job
+rq>=1.1.0
+redis>=4.5.0
+
+# Document parsing / handling
+python-multipart>=0.0.6
+python-docx>=0.8.12
+PyPDF2>=3.0.1
+pillow>=10.0.0
+python-magic>=0.4.27
+
+# RAG / ML + vectorization
+scikit-learn>=1.3.0
+numpy>=1.26.0
+scipy>=1.11.0
+nltk==3.8.1
+fpdf2==2.6.0
+# Utilities
+python-dotenv>=1.1.1
+tqdm>=4.66.0
+
+# Optional / helpful
+aiofiles>=23.1.0
+
+tavily-python>=0.1.0
+jinja2==3.1.4
+pdfplumber==0.10.4
