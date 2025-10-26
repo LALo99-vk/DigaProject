@@ -1,0 +1,43 @@
+# Virtual environment
+.venv/
+.venv_wsl/
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# VSCode / IDE
+.vscode/
+.idea/
+
+# Environment files
+.env
+.env.*
+
+# Build / packaging
+dist/
+build/
+*.egg-info/
+
+# Logs
+*.log
+
+# Data / temp
+data/
+tmp/
+*.tmp
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
+.venv - Copy/
+.venv_wsl/
+..venv - Copy/
+
+venv/
