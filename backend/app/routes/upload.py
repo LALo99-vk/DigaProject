@@ -17,6 +17,7 @@ UPLOAD_DIR = Path("data/uploads")
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 @router.post("/", response_model=UploadResponse)
+@router.post("/documents", response_model=UploadResponse)
 async def upload_file(file: UploadFile = File(...)):
     original_name = (file.filename or "upload").strip()
     suffix = (Path(original_name).suffix or "").lower()

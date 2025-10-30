@@ -69,6 +69,36 @@ async def extract_layout(file: UploadFile = File(...)):
     return layout
 
 
+# -------- Extract from existing uploaded file --------
+class ExtractExistingRequest(BaseModel):
+    filename: str = Field(..., description="Filename previously saved under data/uploads")
+
+
+@router.post("/extract-existing", response_model=LayoutDocument, summary="Extract layout from an already uploaded file")
+def extract_layout_existing(payload: ExtractExistingRequest):
+    log.info("extract-existing requested for '%s'", payload.filename)
+    dest = UPLOAD_DIR / payload.filename
+    if not dest.exists():
+        raise HTTPException(status_code=404, detail="Uploaded file not found")
+
+    suffix = dest.suffix.lower()
+    if suffix not in {".docx", ".pdf"}:
+        raise HTTPException(status_code=400, detail="Only .docx or .pdf supported")
+
+    try:
+        layout = extract_docx_layout(dest) if suffix == ".docx" else extract_pdf_layout(dest)
+        # Basic telemetry to help debug empty renders
+        try:
+            num_blocks = len(getattr(layout, "blocks", []) or [])
+        except Exception:
+            num_blocks = -1
+        log.info("extract-existing done for '%s' -> %d blocks", payload.filename, num_blocks)
+        return layout
+    except Exception as e:
+        log.exception("Layout extraction failed for %s", payload.filename)
+        raise HTTPException(status_code=500, detail=f"Layout extraction failed: {e}") from e
+
+
 # -------- Rebuild --------
 class RebuildRequest(BaseModel):
     layout: LayoutDocument = Field(..., description="LayoutDocument JSON to render")
